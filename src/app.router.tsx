@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createHashRouter, Navigate } from 'react-router';
 import { ShopLayout } from './shop/layouts/ShopLayout';
 import { HomePage } from './shop/pages/home/HomePage';
 import { ProductPage } from './shop/pages/product/ProductPage';
@@ -14,7 +14,11 @@ import { AdminRoute, NotAuthenticatedRoute } from './components/routes/Protected
 const AuthLayout = lazy(() => import('./auth/layouts/AuthLayout'))
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout'))
 
-export const appRouter = createBrowserRouter([
+// Esta es la opción 1 recomendada
+// export const appRouter = createBrowserRouter([
+
+// Esto lo hicimos para que funcione el deploy en prod y no cambiar el back
+export const appRouter = createHashRouter([
   // Main Routes
   {
     path: '/',
